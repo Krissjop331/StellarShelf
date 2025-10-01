@@ -1,0 +1,43 @@
+{
+  "folders": [{ "path": "backend" }, { "path": "frontend" }],
+  "settings": {
+    "files.exclude": {
+      "**/.DS_Store": true,
+      "**/node_modules": true,
+      "**/dist": true,
+      "**/.turbo": true
+    },
+    "editor.formatOnSave": true,
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "typescript.tsdk": "frontend/node_modules/typescript/lib",
+    "eslint.validate": ["javascript", "typescript", "typescriptreact", "json"]
+  },
+  "extensions": {
+    "recommendations": [
+      "dbaeumer.vscode-eslint",
+      "esbenp.prettier-vscode",
+      "Prisma.prisma",
+      "bradlc.vscode-tailwindcss"
+    ]
+  },
+  "launch": {
+    "configurations": [
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Nest API (backend)",
+        "program": "${workspaceFolder:backend}/node_modules/.bin/nest",
+        "args": ["start", "--watch"],
+        "cwd": "${workspaceFolder:backend}"
+      },
+      {
+        "type": "node",
+        "request": "launch",
+        "name": "Next Dev (frontend)",
+        "program": "${workspaceFolder:frontend}/node_modules/next/dist/bin/next",
+        "args": ["dev"],
+        "cwd": "${workspaceFolder:frontend}"
+      }
+    ]
+  }
+}

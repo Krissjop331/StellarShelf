@@ -1,0 +1,318 @@
+@import 'tailwindcss';
+
+:root {
+  --bg: #0a0a0b;
+  --fg: #e5e7eb;
+  --accent: #6366f1;
+  --accent-2: #22d3ee;
+}
+
+/* темы */
+[data-theme='books'] {
+  --accent: #f59e0b;
+  --accent-2: #fcd34d;
+}
+[data-theme='comics'] {
+  --accent: #ef4444;
+  --accent-2: #f97316;
+}
+[data-theme='anime'] {
+  --accent: #22d3ee;
+  --accent-2: #a78bfa;
+}
+[data-theme='movies'] {
+  --accent: #10b981;
+  --accent-2: #86efac;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden; /* предотвращаем горизонтальную прокрутку от 3D эффектов */
+}
+
+/* 3D карточки и контейнеры */
+.perspective-container {
+  perspective: 1000px;
+  perspective-origin: center center;
+}
+
+.transform-3d {
+  transform-style: preserve-3d;
+}
+
+/* Улучшенная анимация для 3D эффектов */
+.card-3d-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+}
+
+.card-3d-hover:hover {
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(20px);
+}
+
+/* Голографические эффекты */
+.holographic-border {
+  position: relative;
+  background: linear-gradient(
+    45deg,
+    rgba(34, 211, 238, 0.3) 0%,
+    rgba(167, 139, 250, 0.3) 25%,
+    rgba(244, 114, 182, 0.3) 50%,
+    rgba(34, 211, 238, 0.3) 75%,
+    rgba(167, 139, 250, 0.3) 100%
+  );
+  background-size: 300% 300%;
+  animation: holographic-shift 4s ease-in-out infinite;
+}
+
+@keyframes holographic-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Улучшенное свечение */
+.enhanced-glow {
+  position: relative;
+}
+
+.enhanced-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--accent) 0deg,
+    var(--accent-2) 120deg,
+    transparent 240deg,
+    var(--accent) 360deg
+  );
+  border-radius: inherit;
+  filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.enhanced-glow:hover::before {
+  opacity: 0.7;
+}
+
+/* Particle эффекты */
+@keyframes particle-float {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    scale: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-100px) translateX(var(--random-x, 20px)) scale(0);
+    opacity: 0;
+  }
+}
+
+.particle {
+  animation: particle-float 3s ease-out infinite;
+}
+
+/* Улучшенный анимированный градиент */
+.animated-border {
+  border-radius: 1rem;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    var(--accent) 0deg,
+    var(--accent-2) 90deg,
+    rgba(255, 255, 255, 0.1) 180deg,
+    var(--accent-2) 270deg,
+    var(--accent) 360deg
+  );
+  background-size: 200% 200%;
+  animation: border-spin 8s linear infinite;
+}
+
+@keyframes border-spin {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+.animated-border > * {
+  border-radius: inherit;
+}
+
+/* «неоновая сетка» в шапке (опционально, лёгкая 2D-подложка) */
+.theme-accent-grid {
+  background-image: radial-gradient(
+      600px 200px at 50% -20%,
+      color-mix(in oklab, var(--accent) 25%, transparent),
+      transparent
+    ),
+    radial-gradient(
+      400px 160px at 20% 120%,
+      color-mix(in oklab, var(--accent-2) 20%, transparent),
+      transparent
+    );
+}
+
+/* Улучшенный glow pulse around cards */
+.glow-pulse {
+  background: radial-gradient(
+    650px 300px at 50% -10%,
+    color-mix(in oklab, var(--accent) 30%, transparent),
+    transparent 60%
+  );
+  animation: glow-pulse 4s ease-in-out infinite;
+}
+
+@keyframes glow-pulse {
+  0%,
+  100% {
+    opacity: 0.2;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+/* Улучшенная subtle float animation для карточек */
+@keyframes float-y {
+  0%,
+  100% {
+    transform: translateY(0px) rotateX(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotateX(2deg);
+  }
+}
+
+.float-y {
+  animation: float-y 8s ease-in-out infinite;
+}
+
+/* Улучшенный shimmering sheen on hover */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.sheen::before {
+  content: '';
+  position: absolute;
+  inset: -200%;
+  transform: translateX(-120%) rotate(18deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    rgba(34, 211, 238, 0.3),
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.sheen:hover::before {
+  transform: translateX(120%) rotate(18deg);
+}
+
+/* Дополнительные 3D утилиты */
+.transform-gpu {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Градиентные текстовые эффекты */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2), #ffffff);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Улучшенные shadow эффекты */
+.shadow-3d {
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3), 0 6px 20px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.shadow-3d-hover:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4), 0 12px 40px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+/* Responsive 3D эффекты */
+@media (max-width: 768px) {
+  .card-3d-hover:hover {
+    transform: perspective(800px) rotateX(calc(var(--rx, 0deg) * 0.5))
+      rotateY(calc(var(--ry, 0deg) * 0.5)) translateZ(10px);
+  }
+
+  .glow-pulse {
+    animation-duration: 6s; /* замедляем на мобильных */
+  }
+}
+
+/* Улучшение производительности */
+@media (prefers-reduced-motion: reduce) {
+  .card-3d-hover,
+  .glow-pulse,
+  .float-y,
+  .sheen::before,
+  .animated-border,
+  .holographic-border {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card-3d-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* Улучшенные фоны для тем anime/comics */
+[data-theme='anime'] body,
+[data-theme='comics'] body {
+  background: radial-gradient(60% 40% at 50% -10%, rgba(34, 211, 238, 0.15), transparent 70%),
+    radial-gradient(40% 30% at 80% 120%, rgba(167, 139, 250, 0.12), transparent 65%),
+    radial-gradient(50% 35% at 20% 80%, rgba(244, 114, 182, 0.08), transparent 60%), #070916; /* базовый тёмный */
+}
+
+/* Специальные стили для темы comics */
+[data-theme='comics'] body {
+  background: radial-gradient(50% 40% at 50% -5%, rgba(239, 68, 68, 0.18), transparent 65%),
+    radial-gradient(35% 25% at 85% 110%, rgba(249, 115, 22, 0.15), transparent 60%),
+    radial-gradient(45% 30% at 15% 90%, rgba(251, 191, 36, 0.1), transparent 55%), #0a0512; /* базовый тёмный для комиксов */
+}

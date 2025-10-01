@@ -1,0 +1,103 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum MediaType {
+  COMIC
+  BOOK
+  ANIME
+  MOVIE
+}
+
+enum TermType {
+  STATUS
+  CATEGORY
+  TAG
+}
+
+model LibraryItem {
+  id            String   @id @default(uuid())
+  type          MediaType
+  title         String
+  originalTitle String?
+  description   String?
+  coverUrl      String?
+  year          Int?
+  rating        Int?
+  statusTermId  String?
+  statusTerm    TaxonomyTerm? @relation("StatusOf", fields: [statusTermId], references: [id])
+
+  terms         ItemTerm[]
+  notes         Note[]
+  comicProgress ComicProgress[]
+
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model TaxonomyTerm {
+  id        String    @id @default(uuid())
+  name      String
+  type      TermType
+  slug      String    @default(cuid()) 
+  media     MediaType[] @default([])
+  parentId  String?
+  parent    TaxonomyTerm?  @relation("CategoryParent", fields: [parentId], references: [id])
+  children  TaxonomyTerm[] @relation("CategoryParent")
+
+
+  statusOfItems LibraryItem[] @relation("StatusOf")
+  items     ItemTerm[]
+
+  
+
+  // обратная связь для статуса хранится в LibraryItem.statusTermId
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@unique([type, slug])
+}
+
+model ItemTerm {
+  itemId String
+  termId String
+
+  item   LibraryItem  @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  term   TaxonomyTerm @relation(fields: [termId], references: [id], onDelete: Cascade)
+
+  @@id([itemId, termId])
+  @@unique([itemId, termId])
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  itemId    String
+  title     String?
+  content   String
+  item      LibraryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  images    NoteImage[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model NoteImage {
+  id     String @id @default(uuid())
+  noteId String
+  url    String
+  note   Note   @relation(fields: [noteId], references: [id], onDelete: Cascade)
+}
+
+model ComicProgress {
+  id      String   @id @default(uuid())
+  itemId  String
+  volume  Int?
+  chapter Int?
+  at      DateTime @default(now())
+  item    LibraryItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+}
